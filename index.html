@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PictureSpeak English — 根据图片生成分级英语描述，辅助英语看图说话训练。" />
+  <title>PictureSpeak English · 英语看图说话</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PS</div>
+        <div>
+          <h1>PictureSpeak English</h1>
+          <p>英语看图说话 · CEFR 分级描述助手</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="#how">使用流程</a>
+        <a href="#levels">分级说明</a>
+        <a href="README.md" target="_blank" rel="noopener">项目说明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h2>看一幅图，说出一段地道的英语</h2>
+      <p>上传图片或选择示例图，选择你的英语等级，立即获得可朗读、可复制的英语描述、重点词汇与句型模板。支持离线句型模式，也可接入你自己的视觉大模型 API 获得 AI 描述。</p>
+    </section>
+
+    <section class="workspace" aria-label="看图说话工作台">
+      <!-- ============ 左侧：图片与设置 ============ -->
+      <div class="panel left-panel">
+        <div class="panel-head">
+          <span class="step">1</span>
+          <h3>选择图片</h3>
+        </div>
+
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="点击或拖拽上传图片">
+          <div class="drop-icon" aria-hidden="true">＋</div>
+          <p><strong>点击上传</strong> 或把图片拖到这里</p>
+          <small>支持 JPG / PNG / WEBP / GIF，图片只在你的浏览器中处理</small>
+          <input id="fileInput" type="file" accept="image/*" hidden />
+        </div>
+
+        <div class="divider"><span>或者使用示例图片</span></div>
+
+        <div class="samples" id="sampleList">
+          <button class="sample-card" data-sample="park" type="button">
+            <img src="assets/sample-park.svg" alt="公园里孩子们在玩球" />
+            <span>In the park</span>
+          </button>
+          <button class="sample-card" data-sample="kitchen" type="button">
+            <img src="assets/sample-kitchen.svg" alt="厨房里妈妈和孩子在做早餐" />
+            <span>In the kitchen</span>
+          </button>
+          <button class="sample-card" data-sample="classroom" type="button">
+            <img src="assets/sample-classroom.svg" alt="教室里老师和学生在上课" />
+            <span>In class</span>
+          </button>
+        </div>
+
+        <div class="panel-head second">
+          <span class="step">2</span>
+          <h3>设置描述参数</h3>
+        </div>
+
+        <div class="field-row">
+          <label for="levelSelect">英语等级（CEFR）</label>
+          <select id="levelSelect">
+            <option value="A1">A1 · 入门（简单句）</option>
+            <option value="A2" selected>A2 · 初级（连接词）</option>
+            <option value="B1">B1 · 中级（连贯段落）</option>
+            <option value="B2">B2 · 中高级（观点表达）</option>
+          </select>
+        </div>
+
+        <fieldset class="focus-box">
+          <legend>想重点描述什么？</legend>
+          <label><input type="checkbox" name="focus" value="people" checked /> 人物</label>
+          <label><input type="checkbox" name="focus" value="place" checked /> 地点</label>
+          <label><input type="checkbox" name="focus" value="actions" checked /> 动作</label>
+          <label><input type="checkbox" name="focus" value="objects" checked /> 物品</label>
+          <label><input type="checkbox" name="focus" value="weather" /> 天气</label>
+          <label><input type="checkbox" name="focus" value="time" /> 时间</label>
+        </fieldset>
+
+        <div class="manual-box" id="manualBox">
+          <p class="hint">离线句型模式：勾选场景后填写关键词，系统会套用对应等级的句型模板。</p>
+          <div class="field-row"><label for="inPeople">人物 / People</label><input id="inPeople" type="text" placeholder="e.g. two children and a dog" /></div>
+          <div class="field-row"><label for="inPlace">地点 / Place</label><input id="inPlace" type="text" placeholder="e.g. in a green park" /></div>
+          <div class="field-row"><label for="inActions">动作 / Actions</label><input id="inActions" type="text" placeholder="e.g. running and playing with a ball" /></div>
+          <div class="field-row"><label for="inObjects">物品 / Objects</label><input id="inObjects" type="text" placeholder="e.g. a red ball, a bench, tall trees" /></div>
+          <div class="field-row"><label for="inWeather">天气 / Weather</label><input id="inWeather" type="text" placeholder="e.g. sunny and warm" /></div>
+          <div class="field-row"><label for="inTime">时间 / Time</label><input id="inTime" type="text" placeholder="e.g. on a Saturday morning" /></div>
+        </div>
+
+        <details class="api-box">
+          <summary>AI 视觉 API 设置（可选）</summary>
+          <p class="hint">填写 OpenAI 兼容接口后可使用 AI 看图描述。密钥仅保存在本浏览器 localStorage，不会上传到本站服务器（本站无服务器）。</p>
+          <div class="field-row"><label for="apiBase">API Base URL</label><input id="apiBase" type="text" value="https://api.openai.com/v1" /></div>
+          <div class="field-row"><label for="apiModel">Model</label><input id="apiModel" type="text" value="gpt-4o-mini" /></div>
+          <div class="field-row"><label for="apiKey">API Key</label><input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" /></div>
+          <button type="button" id="saveKey" class="btn ghost small">保存设置</button>
+        </details>
+
+        <div class="actions">
+          <button type="button" id="buildBtn" class="btn primary">生成分级描述</button>
+          <button type="button" id="aiBtn" class="btn outline">用 AI 看图描述</button>
+        </div>
+      </div>
+
+      <!-- ============ 右侧：结果 ============ -->
+      <div class="panel right-panel">
+        <div class="panel-head">
+          <span class="step">3</span>
+          <h3>描述结果</h3>
+          <span id="statusBadge" class="badge">等待生成</span>
+        </div>
+
+        <div class="preview-wrap">
+          <img id="preview" src="assets/sample-park.svg" alt="当前图片预览" />
+          <div id="previewCaption" class="preview-caption">示例：In the park</div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="desc" role="tab" type="button">英语描述</button>
+          <button class="tab" data-tab="words" role="tab" type="button">重点词汇</button>
+          <button class="tab" data-tab="patterns" role="tab" type="button">句型模板</button>
+          <button class="tab" data-tab="qa" role="tab" type="button">看图问答</button>
+        </div>
+
+        <div class="tab-content active" id="tab-desc">
+          <div id="description" class="description" lang="en">Choose a picture and click “生成分级描述” to start.</div>
+          <div class="meta" id="meta"></div>
+        </div>
+
+        <div class="tab-content" id="tab-words">
+          <div id="wordList" class="word-list"><p class="muted">暂无词汇，生成描述后显示。</p></div>
+        </div>
+
+        <div class="tab-content" id="tab-patterns">
+          <div id="patternList" class="pattern-list"><p class="muted">暂无句型，生成描述后显示。</p></div>
+        </div>
+
+        <div class="tab-content" id="tab-qa">
+          <div id="qaList" class="qa-list"><p class="muted">暂无问答，生成描述后显示。</p></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="speakBtn" class="btn outline small">🔊 朗读</button>
+          <button type="button" id="slowBtn" class="btn outline small">🐢 慢速朗读</button>
+          <button type="button" id="copyBtn" class="btn outline small">复制文本</button>
+          <button type="button" id="downloadBtn" class="btn outline small">下载 .txt</button>
+        </div>
+
+        <div class="history">
+          <h4>最近记录</h4>
+          <div id="historyList" class="history-list"><span class="muted">暂无记录</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="info-section">
+      <h2>使用流程</h2>
+      <ol class="steps">
+        <li><b>选图</b>：上传自己的图片，或点击示例图快速体验。</li>
+        <li><b>定级</b>：选择 A1 / A2 / B1 / B2，描述会自动调整词汇与句式难度。</li>
+        <li><b>生成</b>：离线模式用句型模板即时生成；填入 API Key 后可让视觉模型真正“看懂”你的图片。</li>
+        <li><b>练习</b>：朗读、复制、查看重点词汇和看图问答，完成一次完整的看图说话训练。</li>
+      </ol>
+    </section>
+
+    <section id="levels" class="info-section">
+      <h2>CEFR 等级说明</h2>
+      <div class="level-grid">
+        <div class="level-card"><b>A1</b><span>3–5 个简单句，使用 I can see / This is…</span></div>
+        <div class="level-card"><b>A2</b><span>6–8 句，加入 and / but / there is / are</span></div>
+        <div class="level-card"><b>B1</b><span>连贯段落，使用 because / when / while</span></div>
+        <div class="level-card"><b>B2</b><span>带观点与从句，使用 which / although / in my view</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>PictureSpeak English · 语言学习与看图说话训练工具 · 图片仅在本地处理</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
