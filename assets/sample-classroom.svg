@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="A teacher and four students in an English classroom">
+  <defs>
+    <linearGradient id="wall2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#e4ecfa"/></linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#wall2)"/>
+  <rect y="382" width="640" height="98" fill="#d9b98f"/>
+  <g stroke="#c9a87e" stroke-width="2" opacity=".6"><path d="M0 420h640 M0 458h640 M120 382v98 M260 382v98 M400 382v98 M540 382v98"/></g>
+  <!-- whiteboard -->
+  <rect x="52" y="52" width="330" height="170" rx="6" fill="#fff" stroke="#9fb3cc" stroke-width="6"/>
+  <text x="72" y="92" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#2f6df6">English Lesson</text>
+  <text x="72" y="126" font-family="Arial, sans-serif" font-size="16" fill="#44546a">Present continuous</text>
+  <text x="72" y="156" font-family="Arial, sans-serif" font-size="15" fill="#44546a">I am reading. / She is writing.</text>
+  <path d="M72 176 h220" stroke="#e0e7f2" stroke-width="3"/>
+  <path d="M72 194 h150" stroke="#e0e7f2" stroke-width="3"/>
+  <!-- teacher -->
+  <g transform="translate(468 158)">
+    <circle cx="0" cy="0" r="22" fill="#f2c098"/>
+    <path d="M-22 -4 Q0 -30 22 -4 Q18 -28 0 -30 Q-18 -28 -22 -4Z" fill="#453128"/>
+    <rect x="-16" y="26" width="32" height="64" rx="11" fill="#7d6bd8"/>
+    <path d="M-10 88 L-18 142 M10 88 L18 142" stroke="#35416b" stroke-width="14" stroke-linecap="round"/>
+    <path d="M-15 36 L-52 66 M15 36 L44 12" stroke="#f2c098" stroke-width="10" stroke-linecap="round"/>
+    <rect x="-46" y="62" width="12" height="34" rx="4" fill="#fff" transform="rotate(30 -40 79)"/>
+  </g>
+  <!-- desks row -->
+  <g>
+    <path d="M70 318 h180 l18 18 h-216Z" fill="#f0d2a6"/>
+    <rect x="80" y="336" width="14" height="52" fill="#c69a65"/><rect x="226" y="336" width="14" height="52" fill="#c69a65"/>
+    <path d="M330 318 h180 l18 18 h-216Z" fill="#f0d2a6"/>
+    <rect x="340" y="336" width="14" height="52" fill="#c69a65"/><rect x="486" y="336" width="14" height="52" fill="#c69a65"/>
+  </g>
+  <!-- students -->
+  <g transform="translate(120 246)">
+    <circle cx="0" cy="0" r="17" fill="#f6c9a0"/>
+    <path d="M-17 -2 Q0 -22 17 -2 Q12 -24 0 -24 Q-12 -24 -17 -2Z" fill="#5c3a2a"/>
+    <rect x="-13" y="20" width="26" height="42" rx="9" fill="#ef8b6b"/>
+    <path d="M-9 61 L-16 92 M9 61 L16 92" stroke="#3b5a9c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-12 28 L-32 46 M12 28 L28 46" stroke="#f6c9a0" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(206 246)">
+    <circle cx="0" cy="0" r="17" fill="#efbe95"/>
+    <path d="M-17 -2 Q0 -22 17 -2 Q13 -26 0 -26 Q-13 -26 -17 -2Z" fill="#332a26"/>
+    <rect x="-13" y="20" width="26" height="42" rx="9" fill="#62b8c9"/>
+    <path d="M-9 61 L-16 92 M9 61 L16 92" stroke="#7a5a9c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-12 28 L-30 48 M12 28 L32 44" stroke="#efbe95" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(388 246)">
+    <circle cx="0" cy="0" r="17" fill="#f6c9a0"/>
+    <path d="M-17 -2 Q0 -22 17 -2 Q12 -24 0 -24 Q-12 -24 -17 -2Z" fill="#6b4a35"/>
+    <rect x="-13" y="20" width="26" height="42" rx="9" fill="#8ac46e"/>
+    <path d="M-9 61 L-16 92 M9 61 L16 92" stroke="#3b5a9c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-12 28 L-30 44 M12 28 L30 50" stroke="#f6c9a0" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(478 246)">
+    <circle cx="0" cy="0" r="17" fill="#efbe95"/>
+    <path d="M-17 -2 Q0 -22 17 -2 Q13 -26 0 -26 Q-13 -26 -17 -2Z" fill="#4a3328"/>
+    <rect x="-13" y="20" width="26" height="42" rx="9" fill="#f0a05a"/>
+    <path d="M-9 61 L-16 92 M9 61 L16 92" stroke="#7a5a9c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-12 28 L-28 48 M12 28 L30 46" stroke="#efbe95" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <!-- books on desks -->
+  <g>
+    <rect x="150" y="310" width="42" height="8" rx="2" fill="#e85858" transform="rotate(-6 171 314)"/>
+    <rect x="410" y="310" width="42" height="8" rx="2" fill="#5aa7d8" transform="rotate(5 431 314)"/>
+    <rect x="238" y="312" width="34" height="7" rx="2" fill="#f0c14b"/>
+  </g>
+  <!-- clock -->
+  <circle cx="556" cy="70" r="28" fill="#fff" stroke="#9fb3cc" stroke-width="4"/>
+  <path d="M556 70 v-16 M556 70 l12 8" stroke="#44546a" stroke-width="3" stroke-linecap="round"/>
+</svg>
